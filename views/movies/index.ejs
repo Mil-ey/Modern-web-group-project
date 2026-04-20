@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Movies</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <h1>All Movies</h1>
+ <!-- done by Hiryti Mebrahtu -->
+  <!-- Show add button only if logged in -->
+  <% if (currentUser) { %>
+    <a href="/movies/new">Add Movie</a>
+  <% } %>
+
+  <br><br>
+
+  <!-- Movie list -->
+  <% if (movies.length === 0) { %>
+    <p>No movies yet. Be the first to add one!</p>
+  <% } else { %>
+    <ul>
+      <% movies.forEach(movie => { %>
+        <li>
+          <a href="/movies/<%= movie._id %>">
+            <%= movie.name %>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <br>
+
+  <a href="/">Back to Home</a>
+
+</body>
+</html>

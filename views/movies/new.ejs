@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Movie</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- done by Hiryti Mebrahtu -->
+<h1>Add Movie</h1>
+
+<% if (errors.length > 0) { %>
+  <ul style="color:red;">
+    <% errors.forEach(e => { %>
+      <li><%= e %></li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<form action="/movies/new" method="POST">
+
+  <input type="text" name="name" placeholder="Name"><br>
+
+  <textarea name="description" placeholder="Description"></textarea><br>
+
+  <input type="number" name="year" placeholder="Year"><br>
+
+  <input type="text" name="genres" placeholder="Genres (comma separated)"><br>
+
+  <input type="number" step="0.1" name="rating" placeholder="Rating"><br>
+
+  <input type="text" name="director" placeholder="Director"><br>
+
+  <button type="submit">Add Movie</button>
+</form>
+
+<a href="/movies">Back</a>
+
+</body>
+</html>

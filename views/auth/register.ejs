@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- ===================================================== -->
+  <!-- TODO: NAVBAR / LAYOUT / STYLING HERE -->
+  <!-- ===================================================== -->
+
+  <h1>Register</h1>
+
+  <!-- ===================================================== -->
+  <!-- @author Princess Bernardino -->
+  <!-- SHOW VALIDATION ERRORS -->
+  <!-- ===================================================== -->
+  <% if (errors && errors.length > 0) { %>
+    <ul style="color: red;">
+      <% errors.forEach(error => { %>
+        <li><%= error %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <!-- ===================================================== -->
+  <!-- @author Princess Bernardino -->
+  <!-- REGISTER FORM -->
+  <!-- ===================================================== -->
+  <form action="/register" method="POST">
+
+    <!-- Username input -->
+    <div>
+      <label>Username:</label>
+      <!-- oldInput keeps the previously typed value if validation fails -->
+      <input type="text" name="username" value="<%= oldInput.username || '' %>">
+    </div>
+
+    <!-- Email input -->
+    <div>
+      <label>Email:</label>
+      <input type="email" name="email" value="<%= oldInput.email || '' %>">
+    </div>
+
+    <!-- Password input -->
+    <div>
+      <label>Password:</label>
+      <input type="password" name="password">
+    </div>
+
+    <!-- Confirm password input -->
+    <div>
+      <label>Confirm Password:</label>
+      <input type="password" name="confirmPassword">
+    </div>
+
+    <!-- Submit registration -->
+    <button type="submit">Register</button>
+  </form>
+
+  <!-- Link to login page if user already has an account -->
+  <p>Already have an account? <a href="/login">Login here</a></p>
+</body>
+</html>
